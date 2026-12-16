@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoucherCodes Style Header</title>
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <style>
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+          body {
+              font-family: 'Inter', sans-serif;
+              background-color: #f8fafc;
+          }
+          .header-top {
+              background: linear-gradient(90deg, #4f46e5, #7c3aed);
+          }
+          .search-shadow {
+              box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          }
+          .nav-item:hover {
+              color: #4f46e5;
+              border-bottom: 2px solid #4f46e5;
+          }
+      </style>
+      <link rel="stylesheet" href="./all.css">
+</head>
+<body>
+   
+
+    <!-- Main header -->
+   <header class="bg-white shadow-sm">
+  <!-- Top bar -->
+  <div class="mx-auto px-4 sm:px-6 lg:px-24">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center">
+        <span class="text-2xl font-bold text-indigo-600">VoucherCodes</span>
+      </div>
+
+      <!-- Search -->
+      <!-- Search Box -->
+<div class="flex-1 max-w-2xl mx-8 relative">
+  <div class="relative search-shadow rounded-lg">
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+      <i class="fas fa-search text-gray-400"></i>
+    </div>
+    <input 
+      type="text" 
+      id="searchInput"
+      placeholder="Start searching..."
+      class="block w-full pl-10 pr-4 py-3 text-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    >
+  </div>
+
+  <!-- Dropdown Results -->
+  <div 
+    id="searchDropdown"
+    class="absolute z-50 w-full mt-2 bg-white rounded-lg shadow-lg border border-gray-200 max-h-72 overflow-y-auto hidden"
+  >
+    <ul id="resultsList"></ul>
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById("searchInput");
+  const dropdown = document.getElementById("searchDropdown");
+  const resultsList = document.getElementById("resultsList");
+
+  function renderResults(items, header = null) {
+    resultsList.innerHTML = "";
+    if (header) {
+      resultsList.innerHTML += `<li class="px-4 py-2 text-xs font-semibold text-gray-500">${header}</li>`;
+    }
+    if (items.length === 0) {
+      resultsList.innerHTML += `<li class="p-4 text-sm text-gray-500">No results found.</li>`;
+      return;
+    }
+    items.forEach(item => {
+      resultsList.innerHTML += `
+        <li>
+          <a href="/store/${item.slug}" class="block px-4 py-2 hover:bg-indigo-50 text-gray-700">
+            ${item.name}
+          </a>
+        </li>`;
+    });
+  }
+
+  // Focus shows trending stores (AJAX)
+  input.addEventListener("focus", () => {
+    if (input.value.trim() === "") {
+      fetch("/search/trending")
+        .then(res => res.json())
+        .then(data => {
+          renderResults(data, "Trending Stores");
+          dropdown.classList.remove("hidden");
+        });
+    }
+  });
+
+  // Live search (AJAX)
+  input.addEventListener("input", () => {
+    const query = input.value.trim();
+    if (query === "") {
+      fetch("/search/trending")
+        .then(res => res.json())
+        .then(data => {
+          renderResults(data, "Trending Stores");
+          dropdown.classList.remove("hidden");
+        });
+      return;
+    }
+
+    fetch(`/search?q=${encodeURIComponent(query)}`)
+      .then(res => res.json())
+      .then(data => {
+        renderResults(data, "Search Results");
+        dropdown.classList.remove("hidden");
+      });
+  });
+
+  // Hide when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".max-w-2xl")) {
+      dropdown.classList.add("hidden");
+    }
+  });
+</script>
+
+
+
+      <!-- Icons -->
+      <div class="flex items-center space-x-4">
+        <button class="text-gray-600 hover:text-indigo-600">
+          <i class="far fa-user text-xl"></i>
+        </button>
+        <button class="text-gray-600 hover:text-indigo-600 relative">
+          <i class="far fa-bell text-xl"></i>
+          <span class="absolute -top-1 -right-1 bg-red-500 text-xs text-white rounded-full h-4 w-4 flex items-center justify-center">3</span>
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menuBtn" class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav (Desktop) -->
+  <div class="border-t border-gray-200 hidden lg:block">
+    <div class="mx-auto px-4 sm:px-6 lg:px-24">
+      <nav class="flex space-x-8 py-2">
+        <a href="#" class="text-sm font-medium text-gray-700">Trending</a>
+        <!-- Categories mega menu (desktop) -->
+  <!-- Put this where your current "Categories" nav item is -->
+<div class="relative" id="categoriesWrapper">
+  <button id="categoriesBtn"
+          aria-expanded="false"
+          class="whitespace-nowrap px-1 text-sm font-medium text-gray-700 flex items-center gap-1">
+    Categories
+    <svg class="w-4 h-4 text-gray-500 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none"
+         viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+
+  <!-- Mega menu (hidden by default). hidden + pointer-events-none prevents accidental clicks. -->
+  <div id="categoriesDropdown"
+       class="absolute left-0 top-full mt-2 w-screen max-w-4xl bg-white shadow-lg rounded-lg p-6 z-50
+              hidden opacity-0 translate-y-2 pointer-events-none transition-all duration-200 ease-out"
+       role="menu"
+       aria-labelledby="categoriesBtn">
+
+    <div class="grid grid-cols-3 gap-6">
+      <div>
+        <h4 class="text-sm font-bold text-gray-900 mb-3">Fashion</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-yellow-500">Zara</a></li>
+          <li><a href="#" class="hover:text-yellow-500">H&M</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Nike</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Uniqlo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold text-gray-900 mb-3">Electronics</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-yellow-500">Apple</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Samsung</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Sony</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Dell</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold text-gray-900 mb-3">Travel</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-yellow-500">Booking.com</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Expedia</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Airbnb</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Skyscanner</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+        <a href="#" class="text-sm font-medium text-gray-700">VIP</a>
+        <a href="#" class="text-sm font-medium text-gray-700">Savings Guides</a>
+        <a href="#" class="text-sm font-medium text-gray-700">App</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-gray-200 bg-white shadow-sm">
+    <nav class="flex flex-col p-4 space-y-3">
+      <a href="#" class="text-gray-700 hover:text-yellow-500">Trending</a>
+      
+      <!-- Mobile categories accordion -->
+      <div>
+        <button onclick="toggleDropdown('mobileCategories')"
+                class="flex justify-between items-center w-full text-gray-700 hover:text-yellow-500">
+          Categories
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="mobileCategories" class="hidden pl-4 mt-2 space-y-2 text-sm text-gray-600">
+          <a href="#" class="block hover:text-yellow-500">Zara</a>
+          <a href="#" class="block hover:text-yellow-500">H&M</a>
+          <a href="#" class="block hover:text-yellow-500">Nike</a>
+        </div>
+      </div>
+
+      <a href="#" class="text-gray-700 hover:text-yellow-500">VIP</a>
+      <a href="#" class="text-gray-700 hover:text-yellow-500">Savings Guides</a>
+      <a href="#" class="text-gray-700 hover:text-yellow-500">App</a>
+    </nav>
+  </div>
+</header>
+
+<!-- JS -->
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  function toggleDropdown(id) {
+    document.getElementById(id).classList.toggle('hidden');
+  }
+</script>
+<script>
+  (function () {
+    const wrapper = document.getElementById('categoriesWrapper');
+    const btn = document.getElementById('categoriesBtn');
+    const dd = document.getElementById('categoriesDropdown');
+    if (!wrapper || !btn || !dd) return;
+
+    let openTimer = null;
+    let closeTimer = null;
+
+    function showInstant() {
+      dd.classList.remove('hidden','pointer-events-none','opacity-0','translate-y-2');
+      dd.classList.add('opacity-100','translate-y-0');
+      dd.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+
+    function hideWithDelay() {
+      dd.classList.remove('opacity-100','translate-y-0');
+      dd.classList.add('opacity-0','translate-y-2');
+      dd.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      // remove from flow after transition ends
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        dd.classList.add('hidden','pointer-events-none');
+      }, 200); // matches transition duration
+    }
+
+    // Hover: keep open while mouse is inside wrapper (button OR menu)
+    wrapper.addEventListener('mouseenter', () => {
+      clearTimeout(closeTimer);
+      clearTimeout(openTimer);
+      // slight delay to prevent flicker
+      openTimer = setTimeout(showInstant, 80);
+    });
+    wrapper.addEventListener('mouseleave', () => {
+      clearTimeout(openTimer);
+      closeTimer = setTimeout(hideWithDelay, 120);
+    });
+
+    // Click on button toggles menu (useful for touch)
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dd.classList.contains('hidden')) {
+        showInstant();
+      } else {
+        hideWithDelay();
+      }
+    });
+
+    // Click outside closes
+    document.addEventListener('click', (e) => {
+      if (!wrapper.contains(e.target)) {
+        if (!dd.classList.contains('hidden')) hideWithDelay();
+      }
+    });
+
+    // Close on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dd.classList.contains('hidden')) hideWithDelay();
+    });
+  })();
+</script>
+
+
+
+    <!-- Content section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div class="max-w-2xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Contact Us</h2>
+
+  <form action="{{ route('contact.store') }}" enctype="multipart/form-data" method="POST" class="space-y-6 bg-white p-6 rounded-xl shadow-md">
+  {{ csrf_field() }}
+
+    <!-- Name -->
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-700">Your Name</label>
+      <input type="text" name="name" id="name" required
+        class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-3">
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label for="email" class="block text-sm font-medium text-gray-700">Your Email</label>
+      <input type="email" name="email" id="email" required
+        class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-3">
+    </div>
+
+    <!-- Message -->
+    <div>
+      <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+      <textarea name="message" id="message" rows="5" required
+        class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-3"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <div class="flex justify-center align-center">
+      <button type="submit"
+        class="w-auto inline-flex justify-center py-3 px-6 border border-transparent shadow-md text-lg font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        Send Message
+      </button>
+    </div>
+  </form>
+</div>

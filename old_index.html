@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoucherCodes Style Header</title>
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <style>
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+          body {
+              font-family: 'Inter', sans-serif;
+              background-color: #f8fafc;
+          }
+          .header-top {
+              background: linear-gradient(90deg, #4f46e5, #7c3aed);
+          }
+          .search-shadow {
+              box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          }
+          .nav-item:hover {
+              color: #4f46e5;
+              border-bottom: 2px solid #4f46e5;
+          }
+      </style>
+      <link rel="stylesheet" href="./all.css">
+</head>
+<body>
+   
+
+    <!-- Main header -->
+   <header class="bg-white shadow-sm">
+  <!-- Top bar -->
+  <div class="mx-auto px-4 sm:px-6 lg:px-24">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center">
+        <span class="text-2xl font-bold text-indigo-600">VoucherCodes</span>
+      </div>
+
+      <!-- Search -->
+      <div class="flex-1 max-w-2xl mx-8 hidden md:block">
+        <div class="relative search-shadow rounded-lg">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <i class="fas fa-search text-gray-400"></i>
+          </div>
+          <input type="text" placeholder="Start searching..."
+                 class="block w-full pl-10 pr-4 py-3 text-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+      </div>
+
+      <!-- Icons -->
+      <div class="flex items-center space-x-4">
+        <button class="text-gray-600 hover:text-indigo-600">
+          <i class="far fa-user text-xl"></i>
+        </button>
+        <button class="text-gray-600 hover:text-indigo-600 relative">
+          <i class="far fa-bell text-xl"></i>
+          <span class="absolute -top-1 -right-1 bg-red-500 text-xs text-white rounded-full h-4 w-4 flex items-center justify-center">3</span>
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menuBtn" class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav (Desktop) -->
+  <div class="border-t border-gray-200 hidden lg:block">
+    <div class="mx-auto px-4 sm:px-6 lg:px-24">
+      <nav class="flex space-x-8 py-2">
+        <a href="#" class="text-sm font-medium text-gray-700">Trending</a>
+        <!-- Categories mega menu (desktop) -->
+  <!-- Put this where your current "Categories" nav item is -->
+<div class="relative" id="categoriesWrapper">
+  <button id="categoriesBtn"
+          aria-expanded="false"
+          class="whitespace-nowrap px-1 text-sm font-medium text-gray-700 flex items-center gap-1">
+    Categories
+    <svg class="w-4 h-4 text-gray-500 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none"
+         viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+
+  <!-- Mega menu (hidden by default). hidden + pointer-events-none prevents accidental clicks. -->
+  <div id="categoriesDropdown"
+       class="absolute left-0 top-full mt-2 w-screen max-w-4xl bg-white shadow-lg rounded-lg p-6 z-50
+              hidden opacity-0 translate-y-2 pointer-events-none transition-all duration-200 ease-out"
+       role="menu"
+       aria-labelledby="categoriesBtn">
+
+    <div class="grid grid-cols-3 gap-6">
+      <div>
+        <h4 class="text-sm font-bold text-gray-900 mb-3">Fashion</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-yellow-500">Zara</a></li>
+          <li><a href="#" class="hover:text-yellow-500">H&M</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Nike</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Uniqlo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold text-gray-900 mb-3">Electronics</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-yellow-500">Apple</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Samsung</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Sony</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Dell</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold text-gray-900 mb-3">Travel</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-yellow-500">Booking.com</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Expedia</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Airbnb</a></li>
+          <li><a href="#" class="hover:text-yellow-500">Skyscanner</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+        <a href="#" class="text-sm font-medium text-gray-700">VIP</a>
+        <a href="#" class="text-sm font-medium text-gray-700">Savings Guides</a>
+        <a href="#" class="text-sm font-medium text-gray-700">App</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-gray-200 bg-white shadow-sm">
+    <nav class="flex flex-col p-4 space-y-3">
+      <a href="#" class="text-gray-700 hover:text-yellow-500">Trending</a>
+      
+      <!-- Mobile categories accordion -->
+      <div>
+        <button onclick="toggleDropdown('mobileCategories')"
+                class="flex justify-between items-center w-full text-gray-700 hover:text-yellow-500">
+          Categories
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="mobileCategories" class="hidden pl-4 mt-2 space-y-2 text-sm text-gray-600">
+          <a href="#" class="block hover:text-yellow-500">Zara</a>
+          <a href="#" class="block hover:text-yellow-500">H&M</a>
+          <a href="#" class="block hover:text-yellow-500">Nike</a>
+        </div>
+      </div>
+
+      <a href="#" class="text-gray-700 hover:text-yellow-500">VIP</a>
+      <a href="#" class="text-gray-700 hover:text-yellow-500">Savings Guides</a>
+      <a href="#" class="text-gray-700 hover:text-yellow-500">App</a>
+    </nav>
+  </div>
+</header>
+
+<!-- JS -->
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  function toggleDropdown(id) {
+    document.getElementById(id).classList.toggle('hidden');
+  }
+</script>
+<script>
+  (function () {
+    const wrapper = document.getElementById('categoriesWrapper');
+    const btn = document.getElementById('categoriesBtn');
+    const dd = document.getElementById('categoriesDropdown');
+    if (!wrapper || !btn || !dd) return;
+
+    let openTimer = null;
+    let closeTimer = null;
+
+    function showInstant() {
+      dd.classList.remove('hidden','pointer-events-none','opacity-0','translate-y-2');
+      dd.classList.add('opacity-100','translate-y-0');
+      dd.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+
+    function hideWithDelay() {
+      dd.classList.remove('opacity-100','translate-y-0');
+      dd.classList.add('opacity-0','translate-y-2');
+      dd.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      // remove from flow after transition ends
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        dd.classList.add('hidden','pointer-events-none');
+      }, 200); // matches transition duration
+    }
+
+    // Hover: keep open while mouse is inside wrapper (button OR menu)
+    wrapper.addEventListener('mouseenter', () => {
+      clearTimeout(closeTimer);
+      clearTimeout(openTimer);
+      // slight delay to prevent flicker
+      openTimer = setTimeout(showInstant, 80);
+    });
+    wrapper.addEventListener('mouseleave', () => {
+      clearTimeout(openTimer);
+      closeTimer = setTimeout(hideWithDelay, 120);
+    });
+
+    // Click on button toggles menu (useful for touch)
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dd.classList.contains('hidden')) {
+        showInstant();
+      } else {
+        hideWithDelay();
+      }
+    });
+
+    // Click outside closes
+    document.addEventListener('click', (e) => {
+      if (!wrapper.contains(e.target)) {
+        if (!dd.classList.contains('hidden')) hideWithDelay();
+      }
+    });
+
+    // Close on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dd.classList.contains('hidden')) hideWithDelay();
+    });
+  })();
+</script>
+
+
+
+    <!-- Content section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Swiper Styles -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+
+<div class="w-full h-[40vh] mb-2">
+  <div class="swiper h-full w-full rounded-2xl overflow-hidden shadow-lg">
+    <div class="swiper-wrapper">
+      
+      <!-- Slide 1 -->
+      <div class="swiper-slide relative">
+        <img src="slider1.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Slide 1">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-center items-center text-center p-6">
+          <h2 class="text-white text-3xl font-bold mb-2">Big Summer Sale</h2>
+          <p class="text-white text-base max-w-xl mb-4">Save up to 50% on selected products this season.</p>
+          <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-5 py-2 rounded-lg shadow">
+            Shop Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide relative">
+        <img src="slider2.png" class="absolute inset-0 w-full h-full object-cover" alt="Slide 2">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-center items-center text-center p-6">
+          <h2 class="text-white text-3xl font-bold mb-2">New Arrivals</h2>
+          <p class="text-white text-base max-w-xl mb-4">Discover the latest collection curated just for you.</p>
+          <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-5 py-2 rounded-lg shadow">
+            Explore
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide relative">
+        <img src="slide3.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Slide 3">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-center items-center text-center p-6">
+          <h2 class="text-white text-3xl font-bold mb-2">Limited Offer</h2>
+          <p class="text-white text-base max-w-xl mb-4">Hurry up! This exclusive deal ends soon.</p>
+          <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-5 py-2 rounded-lg shadow">
+            Grab Deal
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pagination & Navigation -->
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev text-white"></div>
+    <div class="swiper-button-next text-white"></div>
+  </div>
+</div>
+
+<!-- Swiper Script -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const swiper = new Swiper('.swiper', {
+    loop: true,
+    autoplay: { delay: 4000 },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+  });
+</script>
+
+
+
+     <div class="w-full bg-white border-4 border-dashed border-gray-300 rounded-2xl p-6">
+        
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    
+    <!-- Card 1 -->
+    <div class="relative rounded-xl overflow-hidden shadow-md">
+      <img src="featured1.png" alt="Featured 1" class="w-full h-64 object-cover">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+        <h3 class="text-white text-lg font-semibold">Featured Product</h3>
+         <p class="text-yellow-300 text-sm font-medium">Get £25 off app orders over £250 by entering this Mamas and</p>
+
+        <div class="mt-2 border-2 border-white rounded-lg px-3 py-1 text-white text-sm inline-block">
+          Nike Shoes 
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="relative rounded-xl overflow-hidden shadow-md">
+      <img src="featured2.PNG" alt="Featured 2" class="w-full h-64 object-cover">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+        <h3 class="text-white text-lg font-semibold">New Arrival</h3>
+         <p class="text-yellow-300 text-sm font-medium">Get £25 off app orders over £250 by entering this Mamas and</p>
+
+        <div class="mt-2 border-2 border-white rounded-lg px-3 py-1 text-white text-sm inline-block">
+          Store Name 2
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="relative rounded-xl overflow-hidden shadow-md">
+      <img src="featured3.png" alt="Featured 3" class="w-full h-64 object-cover">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+        <h3 class="text-white text-lg font-semibold">Best Seller</h3>
+                <p class="text-yellow-300 text-sm font-medium">Get £25 off app orders over £250 by entering this Mamas and</p>
+
+        <div class="mt-2 border-2 border-white rounded-lg px-3 py-1 text-white text-sm inline-block">
+          Store Name 3
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="relative rounded-xl overflow-hidden shadow-md">
+      <img src="featured4.png" alt="Featured 4" class="w-full h-64 object-cover">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+        <h3 class="text-white text-lg font-semibold">Limited Offer</h3>
+         <p class="text-yellow-300 text-sm font-medium">Get £25 off app orders over £250 by entering this Mamas and</p>
+
+        <div class="mt-2 border-2 border-white rounded-lg px-3 py-1 text-white text-sm inline-block">
+          Store Name 4
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="w-full max-w-7xl mx-auto px-4 py-10">
+
+  <!-- Section Title -->
+  <h2 class="text-3xl font-bold text-gray-800 mb-8">Today's Top Offers</h2>
+
+  <!-- Offers Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <!-- Card 1 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="todaystopoffers.jpg" class="w-full h-64 object-cover" alt="Offer 1">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        
+        <!-- Store Info -->
+        <div class="flex items-center space-x-3 mb-3">
+          <img src="storelogo.png" alt="Store Logo" class="h-12 w-12 rounded-md border-2 border-white bg-white object-contain">
+          <span class="text-white text-lg font-semibold">Store Name 1</span>
+        </div>
+
+        <!-- Coupon Card -->
+        <div class="bg-yellow-400 text-black font-semibold px-4 py-2 rounded-lg inline-block shadow">
+          22% off First Order with Newsletter Sign-ups 
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="todaystopoffers.jpg" class="w-full h-64 object-cover" alt="Offer 2">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <div class="flex items-center space-x-3 mb-3">
+          <img src="storelogo.png" alt="Store Logo" class="h-12 w-12 rounded-md border-2 border-white bg-white object-contain">
+          <span class="text-white text-lg font-semibold">Store Name 2</span>
+        </div>
+        <div class="bg-yellow-400 text-black font-semibold px-4 py-2 rounded-lg inline-block shadow">
+            20% off Orders 
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="todaystopoffers.jpg" class="w-full h-64 object-cover" alt="Offer 3">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <div class="flex items-center space-x-3 mb-3">
+          <img src="storelogo.png" alt="Store Logo" class="h-12 w-12 rounded-md border-2 border-white bg-white object-contain">
+          <span class="text-white text-lg font-semibold">Store Name 3</span>
+        </div>
+        <div class="bg-yellow-400 text-black font-semibold px-4 py-2 rounded-lg inline-block shadow">
+         23% off Orders Over £60 
+        </div>
+      </div>
+    </div>
+     <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="todaystopoffers.jpg" class="w-full h-64 object-cover" alt="Offer 1">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        
+        <!-- Store Info -->
+        <div class="flex items-center space-x-3 mb-3">
+          <img src="storelogo.png" alt="Store Logo" class="h-12 w-12 rounded-md border-2 border-white bg-white object-contain">
+          <span class="text-white text-lg font-semibold">Store Name 1</span>
+        </div>
+
+        <!-- Coupon Card -->
+        <div class="bg-yellow-400 text-black font-semibold px-4 py-2 rounded-lg inline-block shadow">
+          22% off First Order with Newsletter Sign-ups 
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="todaystopoffers.jpg" class="w-full h-64 object-cover" alt="Offer 2">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <div class="flex items-center space-x-3 mb-3">
+          <img src="storelogo.png" alt="Store Logo" class="h-12 w-12 rounded-md border-2 border-white bg-white object-contain">
+          <span class="text-white text-lg font-semibold">Store Name 2</span>
+        </div>
+        <div class="bg-yellow-400 text-black font-semibold px-4 py-2 rounded-lg inline-block shadow">
+            20% off Orders 
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="todaystopoffers.jpg" class="w-full h-64 object-cover" alt="Offer 3">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <div class="flex items-center space-x-3 mb-3">
+          <img src="storelogo.png" alt="Store Logo" class="h-12 w-12 rounded-md border-2 border-white bg-white object-contain">
+          <span class="text-white text-lg font-semibold">Store Name 3</span>
+        </div>
+        <div class="bg-yellow-400 text-black font-semibold px-4 py-2 rounded-lg inline-block shadow">
+         23% off Orders Over £60 
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="w-full max-w-7xl mx-auto px-6 py-16">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+    <!-- Left Side: Image -->
+    <div>
+      <img src="herosplit.png" alt="Hero Feature" class="w-full h-80 md:h-[28rem] object-cover rounded-2xl shadow-lg">
+    </div>
+
+    <!-- Right Side: Text -->
+    <div class="text-center md:text-left">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        Discover Amazing Deals Every Day
+      </h2>
+      <p class="text-gray-600 text-lg mb-6 max-w-lg mx-auto md:mx-0">
+        Save big with exclusive coupons and offers from your favorite stores. Shop smarter, live better.
+      </p>
+      <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-6 py-3 rounded-xl shadow">
+        Get Started
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div class="w-full max-w-7xl mx-auto px-4 py-10">
+
+  <!-- Section Title -->
+  <h2 class="text-3xl font-bold text-gray-800 mb-8">Latest Blog Posts</h2>
+
+  <!-- Blog Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <!-- Blog Card 1 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="blog2.png" class="w-full h-64 object-cover" alt="Blog 1">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <h3 class="text-white text-2xl font-semibold mb-2">5 Summer Fashion Trends</h3>
+        <p class="text-white text-sm mb-4">Stay stylish this summer with these must-have fashion tips.</p>
+        <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded-lg shadow self-start">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Blog Card 2 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="blog3.png" class="w-full h-64 object-cover" alt="Blog 2">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <h3 class="text-white text-2xl font-semibold mb-2">Top Gadgets of 2025</h3>
+        <p class="text-white text-sm mb-4">Explore the latest tech innovations and must-have gadgets this year.</p>
+        <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded-lg shadow self-start">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Blog Card 3 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="blog1.png" class="w-full h-64 object-cover" alt="Blog 3">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <h3 class="text-white text-2xl font-semibold mb-2">Healthy Living Hacks</h3>
+        <p class="text-white text-sm mb-4">Simple lifestyle changes that can help you feel better every day.</p>
+        <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded-lg shadow self-start">
+          Read More
+        </button>
+      </div>
+    </div>
+
+     <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="blog2.png" class="w-full h-64 object-cover" alt="Blog 1">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <h3 class="text-white text-2xl font-semibold mb-2">5 Summer Fashion Trends</h3>
+        <p class="text-white text-sm mb-4">Stay stylish this summer with these must-have fashion tips.</p>
+        <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded-lg shadow self-start">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Blog Card 2 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="blog3.png" class="w-full h-64 object-cover" alt="Blog 2">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <h3 class="text-white text-2xl font-semibold mb-2">Top Gadgets of 2025</h3>
+        <p class="text-white text-sm mb-4">Explore the latest tech innovations and must-have gadgets this year.</p>
+        <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded-lg shadow self-start">
+          Read More
+        </button>
+      </div>
+    </div>
+
+    <!-- Blog Card 3 -->
+    <div class="relative rounded-xl overflow-hidden shadow-lg">
+      <img src="blog1.png" class="w-full h-64 object-cover" alt="Blog 3">
+      <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-5">
+        <h3 class="text-white text-2xl font-semibold mb-2">Healthy Living Hacks</h3>
+        <p class="text-white text-sm mb-4">Simple lifestyle changes that can help you feel better every day.</p>
+        <button class="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-4 py-2 rounded-lg shadow self-start">
+          Read More
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="w-full max-w-7xl mx-auto px-4 py-10">
+  
+  <!-- Top Categories -->
+  <div class="flex justify-center gap-6 mb-8">
+    <button class="text-gray-700 font-semibold hover:text-yellow-500">Fashion</button>
+    <button class="text-gray-700 font-semibold hover:text-yellow-500">Electronics</button>
+    <button class="text-gray-700 font-semibold hover:text-yellow-500">Home</button>
+    <button class="text-gray-700 font-semibold hover:text-yellow-500">Beauty</button>
+    <button class="text-gray-700 font-semibold hover:text-yellow-500">Sports</button>
+  </div>
+
+  <!-- Category Section -->
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">Fashion</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Card 1 -->
+      <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature.png" class="w-full h-72 object-cover" alt="Store 1">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <!-- Store Info -->
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="storelogo.png" alt="Logo 1" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 1</span>
+          </div>
+          <!-- Coupon -->
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code $20 Off On Dicks Coupon Code</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature2.jpg" class="w-full h-72 object-cover" alt="Store 2">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="store-logo2.png" alt="Logo 2" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 2</span>
+          </div>
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code $20 Off On Dicks Coupon Code </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature3.jpg" class="w-full h-72 object-cover" alt="Store 3">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="store-logo3.png" alt="Logo 3" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 3</span>
+          </div>
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code </p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature4.jpg" class="w-full h-72 object-cover" alt="Store 4">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="store-logo4.png" alt="Logo 4" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 4</span>
+          </div>
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code </p>
+        </div>
+      </div>
+       <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature.png" class="w-full h-72 object-cover" alt="Store 1">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <!-- Store Info -->
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="storelogo.png" alt="Logo 1" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 1</span>
+          </div>
+          <!-- Coupon -->
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code $20 Off On Dicks Coupon Code</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature2.jpg" class="w-full h-72 object-cover" alt="Store 2">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="store-logo2.png" alt="Logo 2" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 2</span>
+          </div>
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code $20 Off On Dicks Coupon Code </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature3.jpg" class="w-full h-72 object-cover" alt="Store 3">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="store-logo3.png" alt="Logo 3" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 3</span>
+          </div>
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code </p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="relative rounded-xl overflow-hidden shadow-md">
+        <img src="store-feature4.jpg" class="w-full h-72 object-cover" alt="Store 4">
+        <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-4">
+          <div class="flex items-center space-x-3 mb-2">
+            <img src="store-logo4.png" alt="Logo 4" class="h-12 w-12 rounded-full border-2 border-white">
+            <span class="text-white text-lg font-semibold">Store Name 4</span>
+          </div>
+          <p class="text-yellow-300 text-sm font-semibold">$20 Off On Dicks Coupon Code </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+    </main>
+<footer class="bg-gray-900 text-gray-300">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+
+    <!-- Top Section -->
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
+      
+      <!-- Logo & Info -->
+      <div>
+        <img src="logo.png" alt="Logo" class="h-12 mb-4">
+        <p class="text-sm text-gray-400 mb-2">
+          © 2025 YourCompany. All rights reserved.
+        </p>
+        <p class="text-sm text-gray-400">
+          This site uses cookies to improve your experience.
+        </p>
+      </div>
+
+      <!-- Menu Section 1 -->
+      <div>
+        <h4 class="text-yellow-400 font-bold mb-4">Company</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-blue-400">About Us</a></li>
+          <li><a href="#" class="hover:text-blue-400">Careers</a></li>
+          <li><a href="#" class="hover:text-blue-400">Press</a></li>
+          <li><a href="#" class="hover:text-blue-400">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Menu Section 2 -->
+      <div>
+        <h4 class="text-yellow-400 font-bold mb-4">Support</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-blue-400">Help Center</a></li>
+          <li><a href="#" class="hover:text-blue-400">FAQs</a></li>
+          <li><a href="#" class="hover:text-blue-400">Contact Us</a></li>
+          <li><a href="#" class="hover:text-blue-400">Live Chat</a></li>
+        </ul>
+      </div>
+
+      <!-- Menu Section 3 -->
+      <div>
+        <h4 class="text-yellow-400 font-bold mb-4">Legal</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-blue-400">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-blue-400">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-blue-400">Cookies Policy</a></li>
+          <li><a href="#" class="hover:text-blue-400">Accessibility</a></li>
+        </ul>
+      </div>
+
+      <!-- Menu Section 4 -->
+      <div>
+        <h4 class="text-yellow-400 font-bold mb-4">Follow Us</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-blue-400">Facebook</a></li>
+          <li><a href="#" class="hover:text-blue-400">Twitter</a></li>
+          <li><a href="#" class="hover:text-blue-400">Instagram</a></li>
+          <li><a href="#" class="hover:text-blue-400">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Row -->
+  <div class="border-t border-gray-700 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex justify-center space-x-8 text-sm text-gray-400">
+      <a href="#" class="hover:text-blue-400">Privacy</a>
+      <a href="#" class="hover:text-blue-400">Terms</a>
+      <a href="#" class="hover:text-blue-400">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+    <script>
+        // Simple script to highlight the active nav item
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(i => {
+                    i.classList.remove('text-indigo-600', 'border-indigo-600');
+                });
+                this.classList.add('text-indigo-600', 'border-indigo-600');
+            });
+        });
+    </script>
+</body>
+</html>
